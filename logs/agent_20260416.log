@@ -1,0 +1,154 @@
+2026-04-16 20:56:35,173 - agent - INFO - logger_handler.py:54 - 日志信息
+2026-04-16 20:56:35,173 - agent - ERROR - logger_handler.py:55 - 错误信息
+2026-04-16 20:56:35,173 - agent - WARNING - logger_handler.py:56 - 警告信息
+2026-04-16 20:56:35,173 - agent - DEBUG - logger_handler.py:57 - 调试信息
+2026-04-16 22:14:47,689 - agent - ERROR - file_handler.py:37 - [listdir_with_allowed_type]data不是文件夹
+2026-04-16 22:14:47,689 - agent - ERROR - file_handler.py:14 - [md5计算]文件txt不存在
+2026-04-16 22:14:47,690 - agent - ERROR - vector_store.py:96 - [加载知识库]txt加载失败：Error loading txt
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 42, in lazy_load
+    with open(self.file_path, encoding=self.encoding) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'txt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 79, in load_document
+    documents:list[Document] = get_file_documents(path)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 60, in get_file_documents
+    return txt_loader(filepath=read_path)
+  File "D:\pycharm_program\PythonProject\utils\file_handler.py", line 48, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 58, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading txt
+2026-04-16 22:14:47,692 - agent - ERROR - file_handler.py:14 - [md5计算]文件pdf不存在
+2026-04-16 22:14:47,692 - agent - ERROR - vector_store.py:96 - [加载知识库]pdf加载失败：File path pdf is not a valid file or url
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 79, in load_document
+    documents:list[Document] = get_file_documents(path)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 63, in get_file_documents
+    return pdf_loader(filepath=read_path)
+  File "D:\pycharm_program\PythonProject\utils\file_handler.py", line 45, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 281, in __init__
+    super().__init__(file_path, headers=headers)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 140, in __init__
+    raise ValueError("File path %s is not a valid file or url" % self.file_path)
+ValueError: File path pdf is not a valid file or url
+2026-04-16 22:17:37,615 - agent - ERROR - file_handler.py:37 - [listdir_with_allowed_type]./data不是文件夹
+2026-04-16 22:17:37,615 - agent - ERROR - file_handler.py:14 - [md5计算]文件txt不存在
+2026-04-16 22:17:37,615 - agent - ERROR - vector_store.py:96 - [加载知识库]txt加载失败：Error loading txt
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 42, in lazy_load
+    with open(self.file_path, encoding=self.encoding) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'txt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 79, in load_document
+    documents:list[Document] = get_file_documents(path)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 60, in get_file_documents
+    return txt_loader(filepath=read_path)
+  File "D:\pycharm_program\PythonProject\utils\file_handler.py", line 49, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 58, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading txt
+2026-04-16 22:17:37,616 - agent - ERROR - file_handler.py:14 - [md5计算]文件pdf不存在
+2026-04-16 22:17:37,617 - agent - ERROR - vector_store.py:96 - [加载知识库]pdf加载失败：File path pdf is not a valid file or url
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 79, in load_document
+    documents:list[Document] = get_file_documents(path)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 63, in get_file_documents
+    return pdf_loader(filepath=read_path)
+  File "D:\pycharm_program\PythonProject\utils\file_handler.py", line 46, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 281, in __init__
+    super().__init__(file_path, headers=headers)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 140, in __init__
+    raise ValueError("File path %s is not a valid file or url" % self.file_path)
+ValueError: File path pdf is not a valid file or url
+2026-04-16 22:23:38,125 - agent - ERROR - file_handler.py:37 - [listdir_with_allowed_type]./data不是文件夹
+2026-04-16 22:23:38,125 - agent - ERROR - file_handler.py:14 - [md5计算]文件txt不存在
+2026-04-16 22:23:38,125 - agent - ERROR - vector_store.py:96 - [加载知识库]txt加载失败：Error loading txt
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 42, in lazy_load
+    with open(self.file_path, encoding=self.encoding) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'txt'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 79, in load_document
+    documents:list[Document] = get_file_documents(path)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 60, in get_file_documents
+    return txt_loader(filepath=read_path)
+  File "D:\pycharm_program\PythonProject\utils\file_handler.py", line 49, in txt_loader
+    return TextLoader(filepath).load()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_core\document_loaders\base.py", line 43, in load
+    return list(self.lazy_load())
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\text.py", line 58, in lazy_load
+    raise RuntimeError(f"Error loading {self.file_path}") from e
+RuntimeError: Error loading txt
+2026-04-16 22:23:38,127 - agent - ERROR - file_handler.py:14 - [md5计算]文件pdf不存在
+2026-04-16 22:23:38,127 - agent - ERROR - vector_store.py:96 - [加载知识库]pdf加载失败：File path pdf is not a valid file or url
+Traceback (most recent call last):
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 79, in load_document
+    documents:list[Document] = get_file_documents(path)
+                               ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\pycharm_program\PythonProject\rag\vector_store.py", line 63, in get_file_documents
+    return pdf_loader(filepath=read_path)
+  File "D:\pycharm_program\PythonProject\utils\file_handler.py", line 46, in pdf_loader
+    return PyPDFLoader(filepath,passwd).load()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 281, in __init__
+    super().__init__(file_path, headers=headers)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\pycharm_program\PythonProject\.venv\Lib\site-packages\langchain_community\document_loaders\pdf.py", line 140, in __init__
+    raise ValueError("File path %s is not a valid file or url" % self.file_path)
+ValueError: File path pdf is not a valid file or url
+2026-04-16 22:24:59,995 - agent - ERROR - file_handler.py:17 - [listdir_with_allowed_type]./data不是文件夹
+2026-04-16 22:32:17,636 - agent - ERROR - file_handler.py:17 - [listdir_with_allowed_type]data不是文件夹
+2026-04-16 22:42:42,815 - agent - ERROR - file_handler.py:17 - [listdir_with_allowed_type]data不是文件夹
+2026-04-16 22:43:36,327 - agent - ERROR - file_handler.py:17 - [listdir_with_allowed_type]data不是文件夹
+2026-04-16 22:44:08,061 - agent - ERROR - file_handler.py:17 - [listdir_with_allowed_type]data不是文件夹
+2026-04-16 22:48:56,991 - agent - INFO - file_handler.py:22 - [路径处理] 检测到相对路径 'data'，已自动拼接为: 'D:\pycharm_program\PythonProject\rag\data'
+2026-04-16 22:48:56,992 - agent - ERROR - file_handler.py:29 - [listdir_with_allowed_type] 路径无效或不是文件夹: D:\pycharm_program\PythonProject\rag\data
+2026-04-16 22:48:56,992 - agent - ERROR - file_handler.py:31 - [路径提示] 当前程序工作目录 (cwd): D:\pycharm_program\PythonProject\rag
+2026-04-16 22:52:57,833 - agent - INFO - file_handler.py:22 - [路径处理] 检测到相对路径 '../data'，已自动拼接为: 'D:\pycharm_program\PythonProject\rag\../data'
+2026-04-16 22:52:57,871 - agent - ERROR - file_handler.py:52 - PDF加载失败:D:\pycharm_program\PythonProject\rag\../data\扫地机器人100问.pdf, `pypdf` package not found, please install it with `pip install pypdf`
+2026-04-16 22:52:57,871 - agent - WARNING - vector_store.py:83 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\扫地机器人100问.pdf内没有有效文本内容，跳过
+2026-04-16 22:53:01,364 - agent - INFO - vector_store.py:94 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\扫地机器人100问2.txt,内容加载成功
+2026-04-16 22:53:06,070 - agent - INFO - vector_store.py:94 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\扫拖一体机器人100问.txt,内容加载成功
+2026-04-16 22:53:13,463 - agent - INFO - vector_store.py:94 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\故障排除.txt,内容加载成功
+2026-04-16 22:53:18,205 - agent - INFO - vector_store.py:94 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\维护保养.txt,内容加载成功
+2026-04-16 22:53:22,066 - agent - INFO - vector_store.py:94 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\选购指南.txt,内容加载成功
+2026-04-16 22:57:12,895 - agent - INFO - file_handler.py:22 - [路径处理] 检测到相对路径 '../data'，已自动拼接为: 'D:\pycharm_program\PythonProject\rag\../data'
+2026-04-16 22:57:12,932 - agent - ERROR - file_handler.py:52 - PDF加载失败:D:\pycharm_program\PythonProject\rag\../data\扫地机器人100问.pdf, `pypdf` package not found, please install it with `pip install pypdf`
+2026-04-16 22:57:12,932 - agent - WARNING - vector_store.py:83 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\扫地机器人100问.pdf内没有有效文本内容，跳过
+2026-04-16 22:57:12,932 - agent - INFO - vector_store.py:77 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\扫地机器人100问2.txt内容已经存在知识库内，跳过
+2026-04-16 22:57:12,933 - agent - INFO - vector_store.py:77 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\扫拖一体机器人100问.txt内容已经存在知识库内，跳过
+2026-04-16 22:57:12,933 - agent - INFO - vector_store.py:77 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\故障排除.txt内容已经存在知识库内，跳过
+2026-04-16 22:57:12,933 - agent - INFO - vector_store.py:77 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\维护保养.txt内容已经存在知识库内，跳过
+2026-04-16 22:57:12,933 - agent - INFO - vector_store.py:77 - [加载知识库]D:\pycharm_program\PythonProject\rag\../data\选购指南.txt内容已经存在知识库内，跳过
