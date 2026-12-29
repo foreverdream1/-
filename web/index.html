@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本地视频播放器</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- 顶栏：仅展示标题与当前运行模式/进度存储方式 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>本地视频播放器</h1>
+      </div>
+      <div class="topbar-meta">
+        <span id="modeBadge" class="badge">检测运行环境中…</span>
+        <span id="storageBadge" class="badge badge-muted" title="">进度存储：—</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 左侧：视频画面 + 自定义控制栏（全屏时整体进入 fullscreen，保证控制按钮仍可用） -->
+      <section class="stage-area">
+        <div id="playerShell" class="player-shell">
+          <div class="video-box">
+            <!-- 原生 video：原画画质、不做分辨率压缩；controls 关闭，由下方自定义控件统一驱动 -->
+            <video id="video" playsinline preload="metadata"></video>
+            <div id="emptyOverlay" class="empty-overlay">
+              <div class="empty-title">尚未加载视频</div>
+              <p class="empty-desc">仅读取本机文件，原画输出，不上传、不联网</p>
+              <button id="emptyImportBtn" class="btn btn-primary" type="button">选择本地视频</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <input id="seekSlider" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" disabled>
+
+            <div class="controls-row">
+              <div class="control-group">
+                <button id="prevBtn" class="btn" type="button" title="上一集" disabled>上一集</button>
+                <button id="playBtn" class="btn btn-primary" type="button" disabled>播放</button>
+                <button id="nextBtn" class="btn" type="button" title="下一集" disabled>下一集</button>
+              </div>
+
+              <div class="time-display">
+                <span id="currentTime">00:00</span> / <span id="duration">00:00</span>
+              </div>
+
+              <div class="control-group">
+                <button id="subtitleToggleBtn" class="btn" type="button" disabled title="开启 / 关闭当前字幕">字幕：关</button>
+                <button id="volumeMuteBtn" class="btn" type="button" title="静音 / 取消静音 (M)">静音</button>
+                <input id="volumeSlider" class="slider-sm" type="range" min="0" max="1" step="0.05" value="1" aria-label="音量">
+                <span id="volumeText" class="mono-text">100%</span>
+              </div>
+
+              <div class="control-group">
+                <label for="rateSlider" class="muted-label">倍速</label>
+                <input id="rateSlider" class="slider-rate" type="range" min="0.5" max="3" step="0.25" value="1" aria-label="倍速 0.5 到 3，步长 0.25">
+                <span id="rateText" class="mono-text">1.00x</span>
+              </div>
+
+              <button id="fullscreenBtn" class="btn" type="button" title="全屏切换 (F)">全屏</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="statusBar" class="status-bar" role="status" aria-live="polite">就绪</div>
+      </section>
+
+      <!-- 右侧：环境说明、导入/字幕操作、播放列表 -->
+      <aside class="sidebar">
+        <div class="panel">
+          <div id="modeNotice" class="mode-notice"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">导入与字幕</div>
+          <div class="btn-grid">
+            <button id="importFilesBtn" class="btn btn-primary" type="button">多选导入视频</button>
+            <button id="loadSubtitleBtn" class="btn" type="button" disabled>手动加载字幕</button>
+            <button id="importDirBtn" class="btn" type="button" title="浏览器安全沙箱不支持目录扫描（Tauri 桌面模式可用）">批量导入目录</button>
+            <label id="recursiveLabel" class="check-label" title="批量导入目录时是否递归子目录（仅 Tauri 桌面模式生效）">
+              <input id="recursiveCheck" type="checkbox" disabled> 包含子目录
+            </label>
+          </div>
+          <label class="check-label check-row-top" title="桌面模式下自动加载与视频同名的 .vtt/.srt；手动指定过的字幕优先">
+            <input id="autoSubtitleCheck" type="checkbox" checked> 自动加载匹配字幕
+          </label>
+          <div id="subtitleInfo" class="subtle-text">当前字幕：无</div>
+          <button id="setDefaultAppBtn" class="btn full-width-btn" type="button" title="打开 Windows 默认应用设置中本播放器的专属页面">设为默认视频播放器</button>
+        </div>
+
+        <div class="panel playlist-panel">
+          <div class="playlist-header">
+            <span>播放列表（<span id="playlistCount">0</span>）</span>
+            <button id="clearListBtn" class="btn btn-small" type="button" disabled>清空列表</button>
+          </div>
+          <input id="filterInput" type="search" class="filter-input" placeholder="筛选文件名…" autocomplete="off">
+          <ul id="playlist" class="playlist"></ul>
+          <div id="playlistEmpty" class="playlist-empty">列表为空，请导入本地视频</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 浏览器模式专用文件选择器；Tauri 模式走 dialog 插件 + Rust IPC，不触发这两个 input -->
+  <input id="videoFileInput" type="file" multiple hidden
+         accept="video/*,.mp4,.m4v,.webm,.ogv,.ogg,.mov,.mkv,.avi,.flv,.wmv,.ts,.m2ts,.mts,.mpg,.mpeg,.3gp,.3g2,.vob,.f4v">
+  <input id="subtitleFileInput" type="file" accept=".vtt,.srt" hidden>
+
+  <!-- 经典 script（非 type="module"），保证 file:// 直接双击打开时不被 CORS 拦截 -->
+  <script src="./js/subtitle.js"></script>
+  <script src="./js/bridge.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[package]
+name = "local-video-player"
+version = "0.1.0"
+description = "Local video player built with Tauri 2 and vanilla Web"
+edition = "2021"
+
+# Tauri 桌面端使用 Rust 静态/动态库 + main 入口的标准结构
+[lib]
+name = "local_video_player_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# protocol-asset：开启 asset:// 本地文件协议与 app.asset_protocol_scope() 运行时白名单
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+encoding_rs = "0.8"
+
+# 发布包体积与编译优化（可选）
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

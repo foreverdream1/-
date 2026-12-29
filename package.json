@@ -1,0 +1,14 @@
+{
+  "name": "local-video-player",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tauri 2 + Rust + 原生 HTML/CSS/JS 本地视频播放器（前端可直接在浏览器打开）",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
